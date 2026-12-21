@@ -1,0 +1,33 @@
+
+import java.util.*;
+
+class Solution {
+    public int numComponents(ListNode head, int[] nums) {
+
+        Set<Integer> set = new HashSet<>();
+
+        // Add all elements of nums into the HashSet
+        for (int num : nums) {
+            set.add(num);
+        }
+
+        int res = 0;
+        ListNode cur = head;
+
+        while (cur != null) {
+
+            if (set.contains(cur.val)) {
+                res++;
+
+                // Skip all consecutive nodes present in the set
+                while (cur != null && set.contains(cur.val)) {
+                    cur = cur.next;
+                }
+            } else {
+                cur = cur.next;
+            }
+        }
+
+        return res;
+    }
+}
